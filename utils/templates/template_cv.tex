@@ -1,0 +1,305 @@
+%==========================
+% cv/template_cv.tex
+%==========================
+
+%---- Required Packages and Functions ----
+\documentclass[a4paper,11pt]{article}
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\setlength{\multicolsep}{0pt}
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+\usepackage[most]{tcolorbox}
+\tcbset{
+	frame code={},
+	center title,
+	left=0pt,
+	right=0pt,
+	top=0pt,
+	bottom=0pt,
+	colback=gray!20,
+	colframe=white,
+	width=\dimexpr\textwidth\relax,
+	enlarge left by=-2mm,
+	boxsep=4pt,
+	arc=0pt,outer arc=0pt,
+}
+
+\urlstyle{same}
+\raggedright
+\setlength{\tabcolsep}{0in}
+\graphicspath{{images/}{../images/}}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}}
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#4}} \\
+        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=0mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3ex, rightmargin=2ex, noitemsep,labelsep=1.2mm,itemsep=0mm]\small}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\end{justify}\vspace{-2mm}}
+
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+%---- End of Packages and Functions ------
+
+%-------------------------------------------
+%%%%%%  CV VARIABLES (override in cv/*.tex) %%%%%%
+\providecommand{\CVName}{Loucas Burellier}
+\providecommand{\CVCourse}{Développeur et Administrateur Systèmes - Étudiant en école d'ingénieur}
+\providecommand{\CVHeaderKeywords}{Rythme : 5 semaines en entreprise / 2 semaines en école}
+\providecommand{\CVPhone}{7 66 15 52 05}
+\providecommand{\CVEmail}{loucasburellier@gmail.com}
+\providecommand{\CVGithubUrl}{https://github.com/LoucasBrl}
+\providecommand{\CVGithubLabel}{Profil GitHub}
+\providecommand{\CVLinkedinUrl}{https://www.linkedin.com/in/loucas-burellier/}
+\providecommand{\CVLinkedinLabel}{Profil LinkedIn}
+\providecommand{\CVWebsiteUrl}{https://loucs.fr}
+\providecommand{\CVWebsiteLabel}{loucs.fr}
+\providecommand{\CVSchoolLine}{IMT Nord Europe - Ingénieur en Informatique, Télécommunication et Réseaux}
+
+\providecommand{\CVProjects}{%
+    \resumeProject
+      {Assistant Virtuel : Llama7b}
+      {Déploiement d'un modèle de langage large avec architecture modulaire}
+      {Octobre - Decembre 2025}
+
+      \resumeItemListStart
+        \item {Conception d'une architecture modulaire pour un assistant virtuel}
+        \item {Déploiement de plusieurs modèles de langage et intégration (STT -> LLM décisionnel -> LLM(s) de traitement -> TTS)}
+    \resumeItemListEnd
+    \small{Durant ce projet, j'ai conçu un assistant personnel (tournant en local) utilisant une architecture modulaire pour intégrer différents modèles de langage spécialisés à travers une pipeline de traitement fluide}
+    \vspace{-2mm}
+
+    \resumeProject
+      {MiniCoffee Network}
+      {Mise en place d'un réseau d'entreprise sécurisé}
+      {Février - Avril 2025}
+
+      \resumeItemListStart
+        \item {Mise en place d'une architecture virtualisée Linux grâce à l'hyperviseur Proxmox}
+        \item {Déploiement des différents services et sécurisation de ces derniers}
+        \resumeItemListEnd
+    \small{Ce projet avait pour but de concevoir et déployer l'infrastructure complète d'une PME, en intégrant des services critiques (DNS, DHCP, Wiki, serveur Web, serveur de fichiers, postes de travail) et en appliquant des politiques de sécurité strictes.}
+    \vspace{-2mm}
+
+    \resumeProject
+      {ArtSwipe}
+      {Création d'une application permettant de mettre en avant les musées français}
+      {Octobre - Décembre 2024}
+
+      \resumeItemListStart
+        \item {Conception et implémentation d'un algorithme de recommandation}
+        \item {Conception et développement d'une application web en React avec Next.js}
+      \resumeItemListEnd
+    \small{Ce projet avait pour but de valoriser les musées français, en développant une application web (Next.js) intégrant un algorithme de recommandation personnalisé basé sur des vecteurs de préférences.}
+    \vspace{-2mm}
+}
+
+\begin{document}
+\fontfamily{cmr}\selectfont
+%----------HEADING-----------------
+
+\parbox{2.35cm}{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5mm}\fbox{\includegraphics[width=2.3cm,clip]{pp2.png}}}
+\parbox{\dimexpr\linewidth-2.8cm\relax}{
+\begin{tabularx}{\linewidth}{L r} \\
+  \textbf{\Large \CVCourse} & {\raisebox{0.0\height}{\footnotesize \faPhone}\ +33-\CVPhone}\\
+  \textbf{\CVName} &  \href{mailto:\CVEmail}{\raisebox{0.0\height}{\footnotesize \faEnvelope}\ {\CVEmail}}\\
+  {\CVHeaderKeywords} &  \href{\CVGithubUrl}{\raisebox{0.0\height}{\footnotesize \faGithub}\ {\CVGithubLabel}} \\
+  {\CVSchoolLine} & \href{\CVLinkedinUrl}{\raisebox{0.0\height}{\footnotesize \faLinkedin}\ {\CVLinkedinLabel}} \\
+   & \href{\CVWebsiteUrl}{\raisebox{0.0\height}{\footnotesize \faGlobe}\ {\CVWebsiteLabel}}
+\end{tabularx}
+}
+
+%-----------EDUCATION-----------
+\section{\textbf{Formation}}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Baccalauréat - Ingénieur Génie Logiciel}{Montréal, Canada}
+      {École de technologie supérieure}{2025-2026}
+    \resumeSubheading
+      {Bachelor Universitaire de Technologie - Informatique}{Grenoble, France}
+      {IUT2 Grenoble - Déploiement d'applications communicantes et sécurisées}{2023-2025}
+    \resumeSubheading
+      {Terminale Générale}{Briançon, France}
+      {Lycée d'Altitude - Mathématiques ; Physique-Chimie ; Numérique et Sciences Informatiques}{2023}
+  \resumeSubHeadingListEnd
+\vspace{-5.5mm}
+
+%-----------EXPERIENCE-----------------
+\section{\textbf{Expérience Professionnelle}}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Apix Analytics}{Grenoble, France}
+      {(Stage) Développeur Full-Stack}{Avril - Juillet 2024}
+      \vspace{-2.0mm}
+      \resumeItemListStart
+    \item {Mise en place d'une solution de mise à jour de firmwares au sein des systèmes embarqués APIX}
+    \item {Création d'une interface de supervision pour la solution}
+    \item {Analyse de sécurité et remédiation des failles de la solution}
+    \item {\textbf{Compétences} : Linux, Python, Docker, Django, Vue.js}
+    \resumeItemListEnd
+      
+
+    \vspace{-3.0mm}
+
+    \resumeSubheading
+      {Hotel Vauban}{Briancon, France}
+      {Développeur / Hôte de réception}{Juin - Août 2021}
+      \vspace{-2.0mm}
+      \resumeItemListStart
+    \item {Migration de données vers la nouvelle infrastructure}
+    \item {Mise en place d'une solution pour générer des factures automatiquement}
+    \item {\textbf{Compétences} : Python, Selenium, traitement de données,}
+    \resumeItemListEnd
+      
+
+  \resumeSubHeadingListEnd
+\vspace{-8.5mm}
+
+%-----------PROJECTS-----------------
+\section{\textbf{Projets}}
+\resumeSubHeadingListStart
+\CVProjects
+\resumeSubHeadingListEnd
+\vspace{-3mm}
+
+%-----------Skills (Side by Side)-----------------
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \section{\textbf{Compétences Techniques}}
+  \begin{itemize}[leftmargin=0.05in, label={}]
+    \small{\item{
+     \textbf{Langages}{: C, C++, C\#, Bash, Web (JS, TS, PHP), Java, Python, Assembleur, SQL, Node.js} \\
+     \textbf{Outils}{: Kubernetes, Power BI, Wireshark, Jira, PostgreSQL} \\
+     \textbf{Frameworks}{: React, Next.js, Vite, Symfony, Unity, Django, .NET} \\
+     \textbf{OS/Virtualisation}{: Linux(Debian, Ubuntu), Windows, Proxmox, VMWare} \\
+     \textbf{SysAdmin}{: Firewall (iptables, nftables), OpenFlow, VPN (WireGuard), Docker, SIEM (Wazuh)} \\
+    }}
+  \end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \section{\textbf{Soft Skills}}
+  \begin{itemize}[leftmargin=0.05in, label={}]
+    \small{\item{
+     \textbf{Personnel}{: Autonomie, Curiosité, Rigueur, Persévérance} \\
+     \textbf{Relationnel}{: Travail d'équipe, Communication, Écoute active} \\
+     \textbf{Langues}{: Anglais (C1), Espagnol (B1)} \\
+    }}
+  \end{itemize}
+  \vspace{-10mm}
+  %-----------Interests-----------------
+\section{\textbf{Centres d'intérêts}}
+ \begin{itemize}[leftmargin=0.05in, label={}]
+    \small{\item{
+     \textbf{Sport}{: Ski alpin, kayak} \\
+     \textbf{Tech}{: Game development, CTF (Capture The Flag), électronique} \\
+     \textbf{Autres}{: Guitare basse, Architecture, Astrophysique} \\
+    }}
+ \end{itemize}
+
+\end{minipage}
+\vspace{-8pt}
+
+%-----------Achievements-----------------
+\section{\textbf{Diplômes et Certificats}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+\resumePOR{TryHackMe - Junior Penetration Tester}
+  { Certificat de cybersécurité offensive}
+    {2026}
+
+\resumePOR{DUT Informatique}
+    { IUT2 Grenoble}
+    {2025}
+
+\resumePOR{Baccalauréat Mathématiques/Physique (TB)}
+  { Lycée d'Altitude}
+    {2023}
+
+\resumePOR{Permis B}
+    { Permis de conduire}
+    {2025}
+
+\resumeSubHeadingListEnd
+\vspace{-5mm}
+
+
+\setlength{\footskip}{4.08003pt}
+
+%-------------------------------------------
+\end{document}

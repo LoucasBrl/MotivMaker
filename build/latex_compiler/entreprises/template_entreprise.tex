@@ -1,0 +1,130 @@
+%==========================
+% lettres/template.tex
+%==========================
+
+% ---------- Packages ----------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{fontawesome5}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+
+% ---------- Mise en page ----------
+\geometry{left=1.4cm, top=1.4cm, right=1.4cm, bottom=1.4cm}
+\setlength{\parindent}{0pt}
+\linespread{1.15}
+
+% Footer page number (optionnel)
+\pagestyle{fancy}
+\fancyhf{}
+%\fancyfoot[C]{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+%========================================================
+%  VARIABLES PAR DÉFAUT (surchargées dans lm_xxx.tex)
+%========================================================
+
+% --- Identité / contact (bloc gauche) ---
+\newcommand{\LMName}{Loucas Burellier}
+\newcommand{\LMAddressLineA}{02 rue de Fleurus}
+\newcommand{\LMAddressLineB}{59000 Lille}
+\newcommand{\LMPhone}{+33 7 66 15 52 05}
+\newcommand{\LMEmail}{loucas.burellier@gmail.com}
+
+% Logos (laisser vide si non utilisé)
+\newcommand{\LMLogoLeftPath}{}     % ex: lettres/assets/iut2.png
+\newcommand{\LMLogoLeftWidth}{2.4cm}
+
+% --- Destinataire (bloc droit) ---
+\newcommand{\LMCompany}{Entreprise}
+\newcommand{\LMRecipientName}{Nom Prénom}
+\newcommand{\LMRecipientTitle}{Titre / Fonction}
+\newcommand{\LMCompanyAddressLineA}{} % optionnel
+
+% --- Métadonnées lettre ---
+\newcommand{\LMSubject}{Objet de la lettre}
+\newcommand{\LMCityDate}{Grenoble, le \today}
+%\newcommand{\LMSalutation}{Madame, Monsieur,}
+%\newcommand{\LMClosing}{Veuillez agréer, \LMSalutation l'expression de mes salutations distinguées.}
+
+% --- Signature ---
+\newcommand{\LMSignaturePath}{images/signature.png} % ex: lettres/assets/signature.png
+\newcommand{\LMSignatureWidth}{3.0cm}
+\newcommand{\LMFooterLine}{IUT2 Grenoble - ÉTS Montréal} % ex: BUT3 -- ÉTS Montréal
+
+%========================================================
+%  OUTILS (logo conditionnel)
+%========================================================
+\newcommand{\IfNotEmpty}[2]{%
+  \begingroup
+  \edef\temp{#1}%
+  \ifx\temp\empty
+    \endgroup
+  \else
+    \endgroup
+    #2%
+  \fi
+}
+
+%========================================================
+%  EN-TÊTE (bloc gauche / bloc droit) + date + objet
+%========================================================
+\newcommand{\LMHeader}{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{\LMName}\\
+    \LMAddressLineA\\
+    \LMAddressLineB\\
+    \LMPhone\\
+    \href{mailto:\LMEmail}{\LMEmail}\\[0.6em]
+    \IfNotEmpty{\LMLogoLeftPath}{\includegraphics[width=\LMLogoLeftWidth]{\LMLogoLeftPath}}%
+    &
+    \begin{minipage}[t]{0.45\textwidth}
+      \raggedleft
+      \textbf{\LMCompany}\\
+      Service des Ressources Humaines\\
+      \IfNotEmpty{\LMCompanyAddressLineA}{\LMCompanyAddressLineA\\}
+    \end{minipage}
+  \end{tabularx}
+
+  \vspace{1.2em}
+
+  % Date en haut à droite (stable même si l'objet est long)
+  \begin{flushright}
+    \LMCityDate
+  \end{flushright}
+
+  \vspace{0.8em}
+
+  % Objet en pleine largeur
+  \noindent\textbf{Objet :} \LMSubject
+
+  \vspace{0.6em}
+
+  \begin{center}
+    Madame, Monsieur,
+  \end{center}
+  
+}
+
+%========================================================
+%  SIGNATURE
+%========================================================
+\newcommand{\LMSignatureBlock}{%
+  \vspace{0.2em}
+  \hfill
+  \begin{minipage}{0.45\textwidth}
+    \raggedleft
+    \IfNotEmpty{\LMSignaturePath}{\includegraphics[width=\LMSignatureWidth]{\LMSignaturePath}}\\[-0.2em]
+    \LMName\\
+    \IfNotEmpty{\LMFooterLine}{\LMFooterLine}
+  \end{minipage}
+}

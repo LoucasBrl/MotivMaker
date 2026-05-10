@@ -1,0 +1,22 @@
+%==========================
+% main.tex
+%==========================
+\documentclass[a4paper,12pt]{article}
+
+% Choix de la lettre à compiler (nom du fichier sans "lm_" ni ".tex")
+% Exemples : geg, master, alternance, inp, polytech...
+\providecommand{\LMVersion}{ensimag}
+
+% Paramètres de répertoire et de template (peuvent être surchargés par pdflatex)
+\providecommand{\LMTemplate}{template_etablissement.tex}
+\providecommand{\LMDir}{lettres_etablissement}
+
+% Charge le template spécifique
+\input{\LMTemplate}
+
+\begin{document}
+
+% Charge la lettre choisie : <LMDir>/lm_<version>.tex
+\input{\LMDir/lm_\LMVersion.tex}
+
+\end{document}
